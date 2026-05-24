@@ -1,0 +1,233 @@
+{
+  "national_funding": {
+    "name": "国家资金投入",
+    "frequency": "monthly",
+    "schedule_cron": "0 7 * * 1",
+    "description": "财政部 / 发改委 / 国资委 等中央部委的产业资金安排：超长期特别国债、两新两重、中央预算内投资、国家产业基金。",
+    "signals": {
+      "fund_setup": ["设立产业基金", "母基金", "投资基金", "首期规模"],
+      "budget_allocation": ["预算下达", "中央预算内投资", "提前下达"],
+      "special_treasury": ["超长期特别国债", "国债项目", "国债资金"],
+      "two_new_two_heavy": ["两新", "两重", "大规模设备更新", "消费品以旧换新"],
+      "subsidy": ["财政贴息", "贴息政策", "财政补贴"]
+    },
+    "sources": [
+      {
+        "name": "财政部-财政部公告",
+        "url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengbuwengao/",
+        "type": "html_list",
+        "level": "中央"
+      },
+      {
+        "name": "财政部-资金管理通知",
+        "url": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/",
+        "type": "html_list",
+        "level": "中央"
+      },
+      {
+        "name": "国家发改委-政策发布",
+        "url": "https://www.ndrc.gov.cn/xxgk/zcfb/",
+        "type": "html_list",
+        "level": "中央"
+      },
+      {
+        "name": "工信部-政策文件",
+        "url": "https://www.miit.gov.cn/jgsj/index.html",
+        "type": "html_list",
+        "level": "中央"
+      }
+    ]
+  },
+  "pilot": {
+    "name": "国家/地方试点",
+    "frequency": "biweekly",
+    "schedule_cron": "0 8 * * 1,4",
+    "description": "各部委与地方政府的试点 / 示范 / 综合改革批复。每个产业有专属试点关键词。",
+    "signals": {
+      "national_pilot_approve": ["国家试点批复", "国家级试点", "首批试点"],
+      "local_pilot": ["试点城市", "示范区", "示范基地", "综合试验区"],
+      "expansion": ["扩围", "新增", "第二批", "第三批"]
+    },
+    "sources": [
+      {
+        "name": "国务院-政策文件",
+        "url": "https://www.gov.cn/zhengce/zuixin.htm",
+        "type": "html_list",
+        "level": "中央"
+      },
+      {
+        "name": "工信部-装备工业司",
+        "url": "https://www.miit.gov.cn/jgsj/zbgys/wjfb/index.html",
+        "type": "html_list",
+        "level": "部委"
+      },
+      {
+        "name": "民航局-政策文件",
+        "url": "http://www.caac.gov.cn/XXGK/XXGK/index_165.html",
+        "type": "html_list",
+        "level": "部委"
+      },
+      {
+        "name": "发改委-高技术司",
+        "url": "https://www.ndrc.gov.cn/xxgk/jd/",
+        "type": "html_list",
+        "level": "部委"
+      }
+    ]
+  },
+  "local_funding": {
+    "name": "地方资金投入/专项债",
+    "frequency": "weekly",
+    "schedule_cron": "0 9 * * 2",
+    "description": "财政厅 / 中债网 / 地方政府的专项债项目库、产业引导基金、配套财政资金。聚焦相关基础设施而非产业名称本身。",
+    "signals": {
+      "special_bond_issue": ["专项债发行", "新增专项债", "专项债额度"],
+      "project_disclosure": ["专项债项目库", "专项债项目", "信息披露"],
+      "guide_fund": ["产业引导基金", "政府引导基金", "母基金"],
+      "matching": ["配套资金", "省级配套", "市级配套"]
+    },
+    "sources": [
+      {
+        "name": "中债登-地方债信息披露",
+        "url": "https://www.chinabond.com.cn/Channel/2802",
+        "type": "html_list",
+        "level": "数据库"
+      },
+      {
+        "name": "财政部-地方政府债券",
+        "url": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/",
+        "type": "html_list",
+        "level": "中央"
+      },
+      {
+        "name": "广东省财政厅",
+        "url": "http://czt.gd.gov.cn/zwgk/",
+        "type": "html_list",
+        "level": "省级"
+      },
+      {
+        "name": "江苏省财政厅",
+        "url": "http://czt.jiangsu.gov.cn/col/col84062/",
+        "type": "html_list",
+        "level": "省级"
+      },
+      {
+        "name": "上海市财政局",
+        "url": "https://czj.sh.gov.cn/zys_8908/zcfg_8983/",
+        "type": "html_list",
+        "level": "省级"
+      },
+      {
+        "name": "北京市财政局",
+        "url": "https://czj.beijing.gov.cn/zwxx/zfzw/",
+        "type": "html_list",
+        "level": "省级"
+      },
+      {
+        "name": "浙江省财政厅",
+        "url": "https://czt.zj.gov.cn/col/col1229442259/",
+        "type": "html_list",
+        "level": "省级"
+      },
+      {
+        "name": "四川省财政厅",
+        "url": "https://czt.sc.gov.cn/scczt/c100038/common_list.shtml",
+        "type": "html_list",
+        "level": "省级"
+      },
+      {
+        "name": "陕西省财政厅",
+        "url": "https://czt.shaanxi.gov.cn/zfxxgk/fdzdgknr/czyw/",
+        "type": "html_list",
+        "level": "省级"
+      },
+      {
+        "name": "山东省财政厅",
+        "url": "https://czt.shandong.gov.cn/col/col94892/",
+        "type": "html_list",
+        "level": "省级"
+      },
+      {
+        "name": "湖北省财政厅",
+        "url": "https://czt.hubei.gov.cn/bmdt/czzc/",
+        "type": "html_list",
+        "level": "省级"
+      }
+    ]
+  },
+  "pe_financing": {
+    "name": "私募股权融资",
+    "frequency": "daily",
+    "schedule_cron": "0 10 * * *",
+    "description": "公开报道与数据库收录的产业 PE/VC 融资事件。分析数量、轮次、金额、领投机构分布。",
+    "signals": {
+      "round_announcement": ["完成融资", "宣布完成", "亿元融资", "万元融资"],
+      "lead_investor": ["领投", "联合领投", "战略投资"],
+      "ipo": ["科创板", "北交所", "上市辅导", "递交招股书"],
+      "ma": ["收购", "并购", "控股", "战略入股"]
+    },
+    "sources": [
+      {
+        "name": "36氪-融资栏目",
+        "url": "https://36kr.com/information/financing",
+        "type": "html_list",
+        "level": "媒体"
+      },
+      {
+        "name": "钛媒体-创投",
+        "url": "https://www.tmtpost.com/nictation",
+        "type": "html_list",
+        "level": "媒体"
+      },
+      {
+        "name": "投中网",
+        "url": "https://www.chinaventure.com.cn/news/77.html",
+        "type": "html_list",
+        "level": "媒体"
+      },
+      {
+        "name": "巨潮资讯网-公告",
+        "url": "http://www.cninfo.com.cn/new/disclosure",
+        "type": "api",
+        "level": "数据库"
+      },
+      {
+        "name": "IT桔子",
+        "url": "https://www.itjuzi.com/investevents",
+        "type": "browser",
+        "level": "数据库"
+      }
+    ]
+  },
+  "policy_tracking": {
+    "name": "政策追踪",
+    "frequency": "quarterly",
+    "schedule_cron": "0 11 1 */3 *",
+    "description": "国家中长期规划、十五五规划、重大政策更新。低频更新，但触发其他维度的密集采集。",
+    "signals": {
+      "five_year_plan": ["十四五", "十五五", "中长期规划"],
+      "central_meeting": ["中央经济工作会议", "中央政治局会议", "中央财经委"],
+      "industrial_policy": ["产业政策", "战略性新兴产业", "未来产业", "重点产业链"]
+    },
+    "sources": [
+      {
+        "name": "国务院-重要政策",
+        "url": "https://www.gov.cn/zhengce/zhengceku/",
+        "type": "html_list",
+        "level": "中央"
+      },
+      {
+        "name": "新华社-政策解读",
+        "url": "http://www.news.cn/politics/index.htm",
+        "type": "html_list",
+        "level": "媒体"
+      },
+      {
+        "name": "发改委-规划",
+        "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/",
+        "type": "html_list",
+        "level": "中央"
+      }
+    ]
+  }
+}
